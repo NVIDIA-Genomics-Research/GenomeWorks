@@ -17,6 +17,7 @@
 #pragma once
 
 #include <vector>
+#include <utility>
 
 #include <claraparabricks/genomeworks/utils/allocator.hpp>
 #include <claraparabricks/genomeworks/utils/cudautils.hpp>

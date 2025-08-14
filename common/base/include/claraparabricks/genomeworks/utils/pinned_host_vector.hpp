@@ -17,7 +17,8 @@
 #pragma once
 
 #include <vector>
-#include <thrust/system/cuda/experimental/pinned_allocator.h>
+#include <thrust/mr/allocator.h>
+#include <thrust/system/cuda/memory_resource.h>
 
 namespace claraparabricks
 {
@@ -31,7 +32,7 @@ namespace genomeworks
 /// Please see C++ documentation for std::vector.
 /// \tparam T The object's type
 template <typename T>
-using pinned_host_vector = std::vector<T, thrust::system::cuda::experimental::pinned_allocator<T>>;
+using pinned_host_vector = std::vector<T, thrust::mr::stateless_resource_allocator<T, thrust::system::cuda::universal_host_pinned_memory_resource>>;
 
 } // namespace genomeworks
 } // namespace claraparabricks
